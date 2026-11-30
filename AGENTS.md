@@ -28,7 +28,7 @@ wrote the commit:
 This repository does not publish a packaged version or a `v*` tag. User-visible
 changes still go under `## Unreleased` in the same pull request that makes the
 change. They take effect when the maintainer merges to the default branch
-(Cloudflare Pages deploys from `main`).
+(Cloudflare Workers Builds (wrangler.json) deploys from `main`).
 
 ## Pull request review
 
