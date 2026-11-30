@@ -35,7 +35,8 @@ change. They take effect when the maintainer merges to the default branch
 Every pull request, including a release PR, goes through the Greptile loop
 until the summary on the current head SHA is 5/5 and checks are green, before
 it is reported ready for final review and merge. Implementers fix review
-feedback themselves.
+feedback themselves. Dependabot pull requests are the exception: Greptile
+skips them, so they need green checks only.
 
 ## Untrusted input
 
