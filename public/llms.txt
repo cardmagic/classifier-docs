@@ -42,6 +42,15 @@ tools are also features of `classifier` alone.
 - [Command line](https://rubyclassifier.com/docs/guides/cli/basics): the `classifier` and `keywords` commands
 - [Persistence](https://rubyclassifier.com/docs/guides/persistence/basics): save, load, and custom storage backends
 
+## Pre-trained models
+
+Models are not bundled with the gem. The default registry is
+https://github.com/cardmagic/classifier-models
+(live catalog: https://raw.githubusercontent.com/cardmagic/classifier-models/main/models.json).
+
+- [Pre-trained models](https://rubyclassifier.com/docs/guides/cli/pretrained-models): `classifier models` lists the registry.
+  `classifier -r sms-spam-filter "You won a free iPhone"` downloads and caches on first use, then classifies locally.
+
 ## Tutorials
 
 - [Triage tickets from the shell](https://rubyclassifier.com/docs/tutorials/ticket-triage-cli): a complete workflow with no Ruby

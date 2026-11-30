@@ -25,7 +25,7 @@ brew install classifier
 
 ## Quick Start with Pre-trained Models
 
-Classify text instantly using community-trained models:
+Classify text instantly using community-trained models. For the registry, cache, and licenses, see [Pre-trained models](/docs/guides/cli/pretrained-models).
 
 ```bash
 # Detect spam
@@ -243,6 +243,7 @@ keywords fit corpus/*.txt || echo "fit failed with $?"
 
 ## Next Steps
 
+- [Pre-trained models](/docs/guides/cli/pretrained-models) - Registry models, cache, and licenses
 - [Bayes Basics](/docs/guides/bayes/basics) - Understand the classifier algorithm
 - [TF-IDF Basics](/docs/guides/tfidf/basics) - The vectorizer behind `keywords`
 - [Persistence](/docs/guides/persistence/basics) - Save and load classifiers in Ruby

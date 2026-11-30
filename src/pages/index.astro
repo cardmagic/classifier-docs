@@ -287,6 +287,23 @@ lr.probabilities <span class="text-green-400">"Claim your prize"</span>
           </p>
         </div>
       </div>
+
+      <div class="max-w-4xl mx-auto mt-12 text-left">
+        <h3 class="font-semibold text-gray-900 mb-2 text-center">Pre-trained models</h3>
+        <p class="text-gray-600 text-sm mb-4 text-center">
+          After either install, classify text with a model from the
+          <a href="https://github.com/cardmagic/classifier-models" class="text-ruby hover:underline">classifier-models</a>
+          registry. See the
+          <a href="/docs/guides/cli/pretrained-models" class="text-ruby hover:underline">pre-trained models guide</a>.
+        </p>
+        <div class="bg-gray-900 rounded-lg p-4 max-w-2xl mx-auto">
+          <pre class="text-gray-100 font-mono text-sm whitespace-pre-wrap"><span class="text-gray-500">$</span> classifier -r sms-spam-filter "You won a free iPhone"
+spam</pre>
+        </div>
+        <p class="text-gray-600 text-sm mt-3 text-center">
+          First use downloads and caches the model (default <code class="bg-gray-100 px-2 py-1 rounded text-sm">~/.classifier</code>). Later runs classify locally and print only the label, <code class="bg-gray-100 px-2 py-1 rounded text-sm">spam</code> for this input.
+        </p>
+      </div>
     </div>
   </section>
 
