@@ -27,7 +27,7 @@ lsi = Classifier::LSI.new
 
 ## Adding Documents
 
-Use hash-style syntax to add documents with categories:
+Use hash-style syntax to add documents with categories. The hash keys are categories; the values are the indexed documents. `search` and `find_related` return those documents, not the category names.
 
 ```ruby
 # Add with category => item syntax (recommended)
@@ -37,38 +37,66 @@ lsi.add("Programming" => "Python emphasizes code readability")
 # Add multiple items to the same category
 lsi.add("Frameworks" => ["Rails is a web framework", "Django is a Python web framework"])
 
-# Add to multiple categories at once
+# Add documents for several categories in one call
 lsi.add(
   "Frameworks" => ["Rails is a web framework", "Django is for Python"],
   "Libraries" => "React is a JavaScript library"
 )
 
 # Legacy API (still works)
-lsi.add_item "Ruby is great", :ruby_doc
+# The first argument is the indexed item; further arguments are categories, not IDs.
+lsi.add_item "Ruby is great", :ruby
 ```
 
 ## Finding Related Documents
 
-```ruby
-# Find documents similar to one in the index
-related = lsi.find_related(:ruby_doc, 3)
-# Returns the 3 most similar documents
+Pass an indexed document (or new query text) to `find_related`. It returns other indexed documents — the strings you added — and excludes the document you passed when that document is already in the index. A category name is not an ID.
 
-# Find documents similar to new text
+```ruby
+require 'classifier'
+
+lsi = Classifier::LSI.new
+lsi.add(
+  "Programming" => [
+    "Ruby is a dynamic programming language",
+    "Python emphasizes code readability"
+  ],
+  "Frameworks" => [
+    "Rails is a web framework",
+    "Django is a Python web framework"
+  ]
+)
+
+# Pass an indexed item. The result excludes that item.
+related = lsi.find_related("Ruby is a dynamic programming language", 1)
+# => ["Python emphasizes code readability"]
+
+# You can also pass new text that is not already in the index.
 related = lsi.find_related("web development with Ruby", 5)
+# => ["Rails is a web framework", "Ruby is a dynamic programming language", "Django is a Python web framework", "Python emphasizes code readability"]
 ```
 
 ## Semantic Search
 
-Search finds documents that match the meaning of your query:
+Search finds documents that match the meaning of your query. Like `find_related`, `search` returns indexed documents, not category names.
 
 ```ruby
-lsi.add_item "Machine learning algorithms", :ml
-lsi.add_item "Deep neural networks", :dl
-lsi.add_item "Traditional programming approaches", :traditional
+require 'classifier'
 
-results = lsi.search "artificial intelligence methods", 2
-# => [:ml, :dl] - even though "AI" wasn't in the documents
+lsi = Classifier::LSI.new
+lsi.add(
+  "Programming" => [
+    "Ruby is a dynamic programming language",
+    "Python emphasizes code readability"
+  ],
+  "Frameworks" => [
+    "Rails is a web framework",
+    "Django is a Python web framework"
+  ]
+)
+
+results = lsi.search("ruby programming", 2)
+# => ["Ruby is a dynamic programming language", "Python emphasizes code readability"]
 ```
 
 ## Training Data Size Limits
@@ -117,7 +145,7 @@ require 'classifier'
 [100, 200, 300, 400, 500].each do |count|
   lsi = Classifier::LSI.new(auto_rebuild: false)
 
-  count.times { |i| lsi.add_item("Document #{i} with some content", :"doc_#{i}") }
+  count.times { |i| lsi.add_item("Document #{i} with some content") }
 
   start = Time.now
   lsi.build_index
@@ -133,13 +161,7 @@ end
 1. **Sample your data**: Often 500-1000 well-chosen documents work as well as 10,000
 2. **Use Bayes/LogReg for classification**: Reserve LSI for similarity search
 3. **Incremental mode**: Add documents after initial build without full recompute
-4. **Hybrid approach**: Use Bayes for initial filtering, LSI for re-ranking top results
-
-```ruby
-# Hybrid: Fast Bayes filter + LSI re-ranking
-candidates = bayes.classify_top_n(query, 100)  # Fast: narrow to 100
-results = lsi.find_related(query, 10, within: candidates)  # Slow but small set
-```
+4. **Hybrid approach**: Use Bayes for initial filtering, then LSI for similarity or re-ranking. Run the two classifiers separately and combine the results in your own Ruby. `Classifier::Bayes` has no `classify_top_n` method, and `find_related` does not take a `within:` argument.
 
 ### Quality vs Quantity
 
@@ -159,16 +181,34 @@ documents.each { |doc| lsi.add_item(doc) }  # Slow AND less accurate
 When you add items with categories, LSI can classify new content:
 
 ```ruby
-lsi.add("Sports" => ["Defensive strategies in football", "Basketball playoff predictions"])
-lsi.add("Finance" => ["Stock market analysis", "Investment portfolio strategies"])
+require 'classifier'
+
+lsi = Classifier::LSI.new
+lsi.add(
+  "Sports" => [
+    "The football team practiced blocking and tackling before the game",
+    "Basketball players scored in overtime at the playoff game",
+    "The coach changed the starting lineup after the injury"
+  ],
+  "Finance" => [
+    "Investors bought shares after the quarterly earnings report",
+    "The stock market rallied on better than expected profits",
+    "A diversified investment portfolio reduced risk"
+  ]
+)
 
 category = lsi.classify "The team's offensive lineup"
 # => "Sports"
 
-# Get classification with confidence score
+category = lsi.classify "Investment tips"
+# => "Finance"
+
+# Get classification with a confidence score
 result, confidence = lsi.classify_with_confidence "Investment tips"
-# => ["Finance", 0.89]
+# => ["Finance", 1.0]
 ```
+
+`classify_with_confidence` can return `[nil, nil]` when no neighbor clears the default cutoff, so a displayed score is not by itself a guarantee of a confident match.
 
 ## Auto-Rebuild vs Manual Control
 
@@ -247,18 +287,25 @@ See the [Streaming Training Tutorial](/docs/tutorials/streaming-training) for ch
 ## Example: Document Recommender
 
 ```ruby
+require 'classifier'
+
 lsi = Classifier::LSI.new
 
 # Add your document library with categories
 lsi.add(
   "Ruby" => ["Introduction to Ruby programming", "Advanced Ruby metaprogramming"],
-  "Python" => ["Getting started with Python", "Django web framework guide"],
-  "Web" => ["Web development with Rails", "Django web framework guide"]
+  "Python" => ["Getting started with Python"],
+  "Web" => ["Web development with Rails"]
 )
+
+# To put one document in more than one category, pass every category in a
+# single add_item call. Adding the same document again overwrites its
+# category list.
+lsi.add_item("Django web framework guide", "Python", "Web")
 
 # Recommend documents similar to a query
 recommendations = lsi.find_related("Ruby programming basics", 3)
-# => ["Introduction to Ruby programming", "Advanced Ruby metaprogramming", ...]
+# => ["Introduction to Ruby programming", "Advanced Ruby metaprogramming", "Django web framework guide"]
 
 # Or search by keyword
 results = lsi.search("web framework", 2)
