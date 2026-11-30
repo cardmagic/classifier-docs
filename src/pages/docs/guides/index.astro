@@ -13,7 +13,7 @@ const guidesByCategory = guides.reduce((acc, guide) => {
 
 Object.values(guidesByCategory).forEach(arr => arr.sort((a, b) => a.data.order - b.data.order));
 
-const categoryOrder = ['start', 'choosing', 'bayes', 'lsi', 'knn', 'tfidf', 'logisticregression', 'persistence', 'extensions', 'production'];
+const categoryOrder = ['start', 'choosing', 'bayes', 'lsi', 'knn', 'tfidf', 'logisticregression', 'persistence', 'cli', 'extensions', 'production'];
 const categoryLabels: Record<string, string> = {
   start: 'Start Here',
   choosing: 'Choosing a Classifier',
@@ -23,6 +23,7 @@ const categoryLabels: Record<string, string> = {
   tfidf: 'TF-IDF Vectorizer',
   logisticregression: 'Logistic Regression',
   persistence: 'Persistence',
+  cli: 'Command Line',
   extensions: 'Extensions',
   production: 'Production',
 };
@@ -35,6 +36,7 @@ const categoryDescriptions: Record<string, string> = {
   tfidf: 'Transform text into weighted feature vectors',
   logisticregression: 'Well-calibrated probabilities with interpretable feature weights',
   persistence: 'Save and load trained classifiers with pluggable backends',
+  cli: 'The classifier and keywords commands, including pre-trained models',
   extensions: 'Tokenization, stemming, and customization',
   production: 'Performance, caching, and deployment',
 };
