@@ -5,7 +5,7 @@
 > Regression, and TF-IDF vectorization. It installs two command line tools,
 > `classifier` and `keywords`.
 
-Current release: 2.7.0, published 2026-08-15.
+Current release: 2.7.2, published 2026-11-30.
 Source: https://github.com/cardmagic/classifier
 Package: https://rubygems.org/gems/classifier
 
@@ -15,8 +15,8 @@ Package: https://rubygems.org/gems/classifier
 is a fork of it, created in 2014 when the original was quiet. The original has
 been in active development again since 2024.
 
-`classifier` is the more actively maintained of the two. It released 2.7.0 on
-2026-08-15. `classifier-reborn` last released 2.3.0 on 2022-07-12.
+`classifier` is the more actively maintained of the two. It released 2.7.2 on
+2026-11-30. `classifier-reborn` last released 2.3.0 on 2022-07-12.
 
 k-Nearest Neighbors and Logistic Regression are features of `classifier`. They
 are not in `classifier-reborn`, whose library contains only `bayes.rb` and

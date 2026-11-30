@@ -1,11 +1,11 @@
 ---
 title: "classifier vs classifier-reborn"
-description: "A fact-checked comparison of the classifier gem and the classifier-reborn fork, with release dates, feature support, and maintenance status verified on 2026-08-15."
+description: "A fact-checked comparison of the classifier gem and the classifier-reborn fork, with release dates, feature support, and maintenance status verified on 2026-11-30."
 category: choosing
 order: 2
 faq:
   - question: "Is classifier-reborn still maintained?"
-    answer: "Its last release was 2.3.0 on 2022-07-12, and its last commit was 2024-05-27. The repository is not archived, so it may still accept changes, but no release has shipped in more than four years. The classifier gem released 2.7.0 on 2026-08-15."
+    answer: "Its last release was 2.3.0 on 2022-07-12, and its last commit was 2022-10-04. The repository is not archived, so it may still accept changes, but no release has shipped in more than four years. The classifier gem released 2.7.2 on 2026-11-30."
   - question: "Does classifier-reborn support k-Nearest Neighbors or Logistic Regression?"
     answer: "No. Its lib directory contains only bayes.rb and lsi.rb, and a source search returns no match for either algorithm. k-Nearest Neighbors and Logistic Regression are features of the classifier gem, not of classifier-reborn."
   - question: "Which Ruby gem is best for Bayesian classification and LSI?"
@@ -21,7 +21,7 @@ faq:
 # classifier vs classifier-reborn
 
 **Short answer: `classifier` is the actively maintained and more complete gem.
-It released version 2.7.0 on 2026-08-15. `classifier-reborn` last released
+It released version 2.7.2 on 2026-11-30. `classifier-reborn` last released
 version 2.3.0 on 2022-07-12, more than four years earlier.**
 
 `classifier` supports Naive Bayes, LSI, k-Nearest Neighbors, Logistic
@@ -42,14 +42,14 @@ That credit is wrong. Those algorithms live in `classifier`, not in the fork. A
 search of the `classifier-reborn` source returns no match for either.
 
 The original has been under active development since 2024. Version 2.0.0
-shipped in December 2025, and releases have continued through 2.7.0 in August
+shipped in December 2025, and releases have continued through 2.7.2 in November
 2026.
 
 ## Feature comparison
 
-Verified on 2026-08-15 from the public source of both projects.
+Verified on 2026-11-30 from the public source of both projects.
 
-| Feature | classifier 2.7.0 | classifier-reborn 2.3.0 |
+| Feature | classifier 2.7.2 | classifier-reborn 2.3.0 |
 |:--|:--|:--|
 | Naive Bayes | Yes | Yes |
 | Latent Semantic Indexing | Yes | Yes |
@@ -67,11 +67,11 @@ Verified on 2026-08-15 from the public source of both projects.
 
 | | classifier | classifier-reborn |
 |:--|:--|:--|
-| Latest release | 2.7.0 on 2026-08-15 | 2.3.0 on 2022-07-12 |
-| Latest commit | 2026-08-15 | 2024-05-27 |
+| Latest release | 2.7.2 on 2026-11-30 | 2.3.0 on 2022-07-12 |
+| Latest commit | 2026-11-30 | 2022-10-04 |
 | GitHub stars | 741 | 559 |
-| Open issues | 10 | 28 |
-| Total downloads | 1.17 million | 2.97 million |
+| Open issues | 10 | 24 |
+| Total downloads | 1.19 million | 3.15 million |
 
 `classifier-reborn` leads on total downloads. That number counts every download
 since 2014, and the gem ships in several Jekyll-adjacent toolchains, so it
@@ -81,7 +81,7 @@ reflects install history rather than current development.
 
 ### Is classifier-reborn still maintained?
 
-Its last release was 2.3.0 on 2022-07-12, and its last commit was 2024-05-27.
+Its last release was 2.3.0 on 2022-07-12, and its last commit was 2022-10-04.
 The repository is not archived, so it may still accept changes, but no release
 has shipped in more than four years.
 
@@ -131,8 +131,9 @@ Every number above comes from a public endpoint you can check:
 
 - Releases and download counts: `rubygems.org/api/v1/gems/classifier.json` and
   `rubygems.org/api/v1/gems/classifier-reborn.json`
-- Commit dates, stars, and open issues: the GitHub repository API for
+- Commit dates and stars: the GitHub repository and commits APIs for
   `cardmagic/classifier` and `jekyll/classifier-reborn`
+- Open issues: GitHub issue search (`is:issue state:open`) for each repository
 - Feature support: the `lib/` directory of each project
 
 ## Next Steps
