@@ -53,17 +53,17 @@ Build a custom classifier by training on your own data:
 
 ### Train from Text
 
+`train` reads files named on the command line, or text from stdin. A quoted sentence is treated as a filename.
+
 ```bash
 # Train the positive category
-classifier train positive "I love this product"
-classifier train positive "Excellent quality, highly recommend"
+printf '%s\n' "I love this product" "Excellent quality, highly recommend" | classifier train positive
 
 # Train the negative category
-classifier train negative "Terrible experience"
-classifier train negative "Complete waste of money"
+printf '%s\n' "Terrible experience" "Complete waste of money" | classifier train negative
 
 # Classify new text
-classifier "This is amazing"
+classifier "I highly recommend this product"
 # => positive
 ```
 
@@ -87,21 +87,21 @@ The CLI automatically saves your trained model to `./classifier.json`. Use the `
 
 ```bash
 # Train and save to custom file
-classifier -f my-sentiment.json train positive "Great stuff"
-classifier -f my-sentiment.json train negative "Terrible stuff"
+echo "Great stuff" | classifier -f my-sentiment.json train positive
+echo "Terrible stuff" | classifier -f my-sentiment.json train negative
 
 # Use the model later
-classifier -f my-sentiment.json "This is wonderful"
+classifier -f my-sentiment.json "This is great"
 # => positive
 ```
 
 ## Showing Probabilities
 
-Use `-p` to see probability scores:
+Use `-p` to see a score for every category. Scores are printed as `category:0.xx` values separated by spaces. The first time you pass `-r`, the CLI downloads the model into `~/.classifier` (or `CLASSIFIER_CACHE`, if set) and prints `Downloading ...` and `Saved to ...` lines before the scores. Later runs print only the scores:
 
 ```bash
-classifier -r imdb-sentiment -p "Hello world"
-# => positive (0.94)
+classifier -r sms-spam-filter -p "You won a free iPhone"
+# => spam:1.00 ham:0.00
 ```
 
 ## Commands
