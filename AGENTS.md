@@ -76,4 +76,4 @@ This is an Astro static site with content collections for documentation:
 
 ## Deployment
 
-Cloudflare Pages with automatic deploys on push to `main`.
+Cloudflare Workers Builds (wrangler.json), deploying automatically on push to `main`.
