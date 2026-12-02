@@ -9,7 +9,7 @@ order: 2
 
 Models are not bundled with the gem. The `classifier` command downloads them from a registry, caches them, and classifies text locally. The default registry is [classifier-models](https://github.com/cardmagic/classifier-models). The live catalog, including each model's license, is [models.json](https://raw.githubusercontent.com/cardmagic/classifier-models/main/models.json).
 
-The examples on this page were run against published `classifier` 2.7.0. For the rest of the CLI, see [CLI Basics](/docs/guides/cli/basics).
+The examples on this page were run against published `classifier` 2.7.2. For the rest of the CLI, see [CLI Basics](/docs/guides/cli/basics).
 
 ## Classify with a registry model
 
@@ -31,7 +31,7 @@ A later run, when that file is already present, does not download again and prin
 spam
 ```
 
-Two other commands measured on the same 2.7.0 install:
+Two other commands measured on the same 2.7.2 install:
 
 ```bash
 classifier -r imdb-sentiment "This movie was absolutely amazing"
