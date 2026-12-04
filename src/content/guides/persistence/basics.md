@@ -77,7 +77,7 @@ Memory storage is ideal for:
 
 ## The Storage API
 
-Both Bayes and LSI classifiers share the same persistence API:
+All five classifier classes share the same persistence API: `Classifier::Bayes`, `Classifier::LSI`, `Classifier::KNN`, `Classifier::LogisticRegression`, and `Classifier::TFIDF`.
 
 ### Saving
 
@@ -364,9 +364,9 @@ storage_v1 = VersionedStorage.new(path: "spam_filter", version: 1)
 storage_v2 = VersionedStorage.new(path: "spam_filter", version: 2)
 ```
 
-## Works with Both Classifiers
+## Works with All Five Classifiers
 
-The persistence API is identical for Bayes and LSI:
+The persistence API is identical for `Classifier::Bayes`, `Classifier::LSI`, `Classifier::KNN`, `Classifier::LogisticRegression`, and `Classifier::TFIDF`:
 
 ```ruby
 # Bayes
@@ -378,12 +378,33 @@ bayes.save
 # LSI
 lsi = Classifier::LSI.new
 lsi.storage = Classifier::Storage::File.new(path: "lsi.json")
-lsi.add_item "document", :category
+lsi.add(category: "document")
 lsi.save
+
+# KNN
+knn = Classifier::KNN.new
+knn.storage = Classifier::Storage::File.new(path: "knn.json")
+knn.add(a: "text")
+knn.save
+
+# Logistic Regression
+lr = Classifier::LogisticRegression.new :a, :b
+lr.storage = Classifier::Storage::File.new(path: "lr.json")
+lr.train(a: "text")
+lr.save
+
+# TF-IDF
+tfidf = Classifier::TFIDF.new
+tfidf.storage = Classifier::Storage::File.new(path: "tfidf.json")
+tfidf.fit(["text"])
+tfidf.save
 ```
 
 ## Next Steps
 
 - [Bayes Basics](/docs/guides/bayes/basics) - Learn about Bayesian classification
 - [LSI Basics](/docs/guides/lsi/basics) - Explore semantic indexing
+- [kNN Basics](/docs/guides/knn/basics) - Explore instance-based classification
+- [Logistic Regression](/docs/guides/logisticregression/basics) - Learn about calibrated classification
+- [TF-IDF Basics](/docs/guides/tfidf/basics) - Transform text into weighted feature vectors
 - [Real-time Pipeline](/docs/tutorials/realtime-pipeline) - Build a production-ready classification pipeline
