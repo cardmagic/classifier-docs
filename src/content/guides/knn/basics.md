@@ -301,6 +301,7 @@ This means you can write classifier-agnostic code:
 ```ruby
 def train_classifier(classifier, data)
   data.each { |category, texts| classifier.train(category => texts) }
+  classifier.fit if classifier.respond_to?(:fit)
 end
 
 def evaluate(classifier, test_cases)

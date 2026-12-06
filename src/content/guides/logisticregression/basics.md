@@ -74,32 +74,33 @@ classifier.train_spam 'Limited time offer!'
 classifier.train_from_stream(:spam, File.open('spam_corpus.txt'), batch_size: 500)
 ```
 
-### Lazy Fitting
+### Fitting
 
-The model is **not fitted during training**. It automatically fits when you first call `classify` or `probabilities`. You can also fit manually:
+The model is **not fitted during training**. After you accumulate examples, call `fit` before `classify`, `probabilities`, or `classifications`. Those methods raise `Classifier::NotFittedError` until the model is fitted.
 
 ```ruby
-# Manual fitting (optional)
 classifier.fit
 
 # Check if fitted
 classifier.fitted?  # => true
 ```
 
+`weights` is the exception: it fits automatically if you have not called `fit` yet.
+
 ## Classification
 
 ```ruby
-# Get the best category
+# Once the model is fitted:
 result = classifier.classify 'Claim your free prize now'
 # => "Spam"
 
 # Get well-calibrated probabilities (always sum to 1.0)
 probs = classifier.probabilities 'Limited time offer'
-# => {"Spam" => 0.92, "Ham" => 0.08}
+# => {"Spam" => 0.94, "Ham" => 0.06}
 
 # Get raw log-odds scores
 scores = classifier.classifications 'Quarterly review scheduled'
-# => {"Spam" => -2.1, "Ham" => 1.4}
+# => {"Spam" => 0.20, "Ham" => -0.20}
 ```
 
 ### Understanding Probabilities
@@ -133,11 +134,13 @@ Inspect which words are most predictive for each category:
 ```ruby
 # Get all weights for a category (sorted by importance)
 weights = classifier.weights(:spam)
-# => {:free => 2.3, :buy => 1.8, :money => 1.5, :meeting => -1.2, ...}
+# => {:tomorrow => -1.07, :updat => -0.96, :project => -0.96, :free => 0.84, :! => 0.84, ...}
 
 # Get top 10 most important features
 top_features = classifier.weights(:spam, limit: 10)
 ```
+
+Tokens are stemmed, so `update` appears as `:updat`.
 
 Weight interpretation:
 - **Positive weights**: Features that support this category
@@ -187,7 +190,7 @@ classifier.train(
 classifier.fit
 
 probs = classifier.probabilities 'Breaking: Major tech company IPO'
-# => {"Tech" => 0.25, "Sports" => 0.2, "Politics" => 0.25, "Entertainment" => 0.3}
+# => {"Tech" => 0.25, "Sports" => 0.20, "Politics" => 0.25, "Entertainment" => 0.30}
 ```
 
 The probabilities always sum to 1.0. Two documents per category is far too
@@ -274,6 +277,7 @@ spam_filter.train(
     'Lunch next week?'
   ]
 )
+spam_filter.fit
 
 # Classify with confidence-based handling
 def process_email(email)
