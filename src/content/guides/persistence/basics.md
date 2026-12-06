@@ -130,7 +130,7 @@ classifier.dirty?
 Discard in-memory changes and reload from storage:
 
 ```ruby
-classifier.train(spam: "new training data")
+classifier.train(a: "new training data")
 classifier.dirty?
 # => true
 

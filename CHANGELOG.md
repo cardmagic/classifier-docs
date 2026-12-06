@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- The persistence guide's Reloading example trains `a:` instead of
+  `spam:`, so it no longer raises `NoMethodError` on classifier 2.7.2.
+- The CLI basics `keywords` example notes that `language:0.58
+  programming:0.58 ruby:0.58` comes from a fitted corpus in which those
+  three terms have equal document frequency.
 - The commit-classifier tutorial's `analyze_repo` prints
   `No commits found in <path>` and exits when the path has no commits,
   instead of raising `ZeroDivisionError`.
