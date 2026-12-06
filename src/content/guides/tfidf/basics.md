@@ -123,6 +123,7 @@ tfidf = Classifier::TFIDF.new(ngram_range: [1, 3])
 ## Inspecting the Vectorizer
 
 ```ruby
+tfidf = Classifier::TFIDF.new
 tfidf.fit(documents)
 
 tfidf.vocabulary      # => {:dog=>0, :great=>1, :pet=>2, :cat=>3, :independ=>4, :bird=>5, :fly=>6}
