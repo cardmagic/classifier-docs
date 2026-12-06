@@ -144,7 +144,8 @@ classifier.classify(incoming_email)  # ~0.05ms
 # Great for: sentiment analysis, high-stakes classification
 classifier = Classifier::LogisticRegression.new 'Positive', 'Negative', 'Neutral'
 classifier.train(positive: good_reviews, negative: bad_reviews, neutral: meh_reviews)
-classifier.probabilities(review)  # => {"Positive" => 0.82, "Negative" => 0.12, "Neutral" => 0.06}
+classifier.fit
+classifier.probabilities(review)  # => {"Positive" => 0.82, "Negative" => 0.12, "Neutral" => 0.06}  # illustrative
 classifier.weights(:positive, limit: 10)  # Top 10 words indicating positive
 ```
 
