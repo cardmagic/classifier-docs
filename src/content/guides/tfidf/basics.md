@@ -36,15 +36,17 @@ The vectorizer needs to learn the vocabulary from your corpus first:
 
 ```ruby
 # Fit: learn vocabulary and IDF weights
-tfidf.fit([
+documents = [
   "Dogs are great pets",
   "Cats are independent",
   "Birds can fly"
-])
+]
+tfidf.fit(documents)
 
 # Transform: convert new text to TF-IDF vector
 vector = tfidf.transform("Dogs are loyal")
-# => {:dog=>0.7071..., :loyal=>0.7071...}
+# => {:dog=>1.0}
+# "loyal" is not in the fitted vocabulary, so it is dropped.
 
 # Fit and transform in one step
 vectors = tfidf.fit_transform(documents)
@@ -56,7 +58,9 @@ The transform method returns a hash of stemmed terms to TF-IDF weights:
 
 ```ruby
 vector = tfidf.transform("Dogs are loyal pets")
-# => {:dog=>0.5, :loyal=>0.7, :pet=>0.5}
+# => {:dog=>0.7071..., :pet=>0.7071...}
+# "loyal" is dropped; the remaining weights are L2-normalized and sum in
+# quadrature to 1.0.
 ```
 
 - Keys are stemmed words (e.g., "dogs" → :dog)
@@ -107,7 +111,7 @@ tfidf = Classifier::TFIDF.new(ngram_range: [1, 2])
 
 tfidf.fit(["quick brown fox", "lazy brown dog"])
 tfidf.vocabulary.keys
-# => [:quick, :brown, :fox, :lazi, :dog, :quick_brown, :brown_fox, :lazi_brown, :brown_dog]
+# => [:quick, :brown, :fox, :quick_brown, :brown_fox, :lazi, :dog, :lazi_brown, :brown_dog]
 
 # Bigrams only
 tfidf = Classifier::TFIDF.new(ngram_range: [2, 2])
@@ -121,12 +125,15 @@ tfidf = Classifier::TFIDF.new(ngram_range: [1, 3])
 ```ruby
 tfidf.fit(documents)
 
-tfidf.vocabulary      # => {:dog=>0, :cat=>1, :bird=>2, ...}
-tfidf.idf             # => {:dog=>1.405, :cat=>1.405, ...}
-tfidf.feature_names   # => [:dog, :cat, :bird, ...] (in index order)
+tfidf.vocabulary      # => {:dog=>0, :great=>1, :pet=>2, :cat=>3, :independ=>4, :bird=>5, :fly=>6}
+tfidf.idf             # => {:dog=>1.693, :great=>1.693, :pet=>1.693, :cat=>1.693, :independ=>1.693, :bird=>1.693, :fly=>1.693}
+tfidf.feature_names   # => [:dog, :great, :pet, :cat, :independ, :bird, :fly]
 tfidf.num_documents   # => 3
 tfidf.fitted?         # => true
 ```
+
+Each term appears in one of the three fitted documents, so they share the
+same IDF. Tokens are stemmed (`independent` appears as `:independ`).
 
 ## Streaming from Files
 

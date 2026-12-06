@@ -55,15 +55,15 @@ The `train` method is an alias for `add`, so they work identically. Use `train` 
 
 ```ruby
 # Get the best category
-result = knn.classify "Congratulations! Claim your prize!"
+result = knn.classify "Congratulations! You won a million dollars!"
 # => "spam"
 
 # Get detailed results with neighbors
 result = knn.classify_with_neighbors "Free money offer"
 
 result[:category]    # => "spam"
-result[:confidence]  # => 0.85
-result[:neighbors]   # => [{item: "Buy now!...", category: "spam", similarity: 0.92}, ...]
+result[:confidence]  # => 0.67
+result[:neighbors]   # => [{item: "Limited time offer!", category: "spam", similarity: 0.73}, ...]
 result[:votes]       # => {"spam" => 2.0, "ham" => 1.0}
 ```
 
@@ -80,7 +80,7 @@ knn.add(
 )
 
 # Closer neighbors influence the result more
-knn.classify "This was amazing!"
+knn.classify "Great service, loved it!"
 # => "positive"
 ```
 

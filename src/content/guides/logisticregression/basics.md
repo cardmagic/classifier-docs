@@ -103,6 +103,10 @@ scores = classifier.classifications 'Quarterly review scheduled'
 # => {"Spam" => 0.20, "Ham" => -0.20}
 ```
 
+Training data is shuffled before fitting, so the exact values move slightly
+from run to run. The figures here are rounded to two decimals, which was
+stable across repeated runs on classifier 2.7.2.
+
 ### Understanding Probabilities
 
 Unlike Naive Bayes, Logistic Regression produces **true probabilities**:

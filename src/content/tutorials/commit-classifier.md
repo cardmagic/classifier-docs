@@ -91,7 +91,8 @@ class CommitClassifier
 
   # Analyze a repo's commit history
   def analyze_repo(path, limit: 100)
-    commits = `cd "#{path}" && git log --oneline -#{limit} --format="%s"`.split("\n")
+    commits = `git -C "#{path}" log --oneline -#{limit} --format="%s" 2>/dev/null`.split("\n")
+    commits.reject!(&:empty?)
 
     results = commits.map { |msg| classify(msg) }
 
@@ -150,6 +151,8 @@ class CommitClassifier
   end
 
   def summarize(results)
+    return { total: 0, by_type: {}, avg_confidence: 0, needs_prefix: 0 } if results.empty?
+
     by_type = results.group_by { |r| r[:type] }
 
     {
@@ -360,6 +363,11 @@ puts "=" * 60
 
 analysis = classifier.analyze_repo(repo_path, limit: limit)
 summary = analysis[:summary]
+
+if summary[:total].zero?
+  puts "No commits found in #{repo_path}"
+  exit 1
+end
 
 puts "\n📊 COMMIT TYPE DISTRIBUTION"
 puts "-" * 40
