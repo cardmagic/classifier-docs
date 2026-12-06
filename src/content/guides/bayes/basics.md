@@ -75,8 +75,8 @@ result = classifier.classify 'The new iPhone has amazing features'
 # => "Tech"
 
 # Get scores for all categories
-scores = classifier.classifications 'Congress debates tax reform'
-# => {"Tech" => -15.2, "Sports" => -18.4, "Politics" => -8.1}
+scores = classifier.classifications 'Senate passes legislation'
+# => {"Tech" => -11.4, "Sports" => -11.7, "Politics" => -9.9}
 ```
 
 ### Understanding Scores

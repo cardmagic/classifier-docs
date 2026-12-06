@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+- The persistence guide's Reloading example trains `a:` instead of
+  `spam:`, so it no longer raises `NoMethodError` on classifier 2.7.2.
+- The CLI basics `keywords` example notes that `language:0.58
+  programming:0.58 ruby:0.58` comes from a fitted corpus in which those
+  three terms have equal document frequency.
+- The commit-classifier tutorial's `analyze_repo` prints
+  `No commits found in <path>` and exits when the path has no commits,
+  instead of raising `ZeroDivisionError`.
+- The LSI Advanced `singular_value_spectrum` example adds documents and
+  builds the index first. The page notes the method returns `nil` until
+  the index has at least two documents.
+- Bayes, kNN, and TF-IDF guide `# =>` comments now match classifier 2.7.2,
+  and the kNN and Bayes queries share words with their training examples.
+  The Logistic Regression guide notes that training order is shuffled.
+
 - The homepage Logistic Regression example calls `lr.fit` after `lr.train`
   before `lr.probabilities`, and the output comment matches a run on
   classifier 2.7.2 (`{"Spam" => 0.37, "Ham" => 0.63}`). Copying the snippet

@@ -185,6 +185,7 @@ Then score any text:
 
 ```bash
 # Score a raw string
+# Equal document frequency for ruby, programming, and language (e.g. fit one document: "Ruby is a programming language") gives 0.58 x3.
 keywords "Ruby is a programming language"
 # => language:0.58 programming:0.58 ruby:0.58
 

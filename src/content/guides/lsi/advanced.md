@@ -103,19 +103,35 @@ Higher rank means:
 
 ### Inspecting Singular Values
 
-Use `singular_value_spectrum` to understand your semantic space:
+Use `singular_value_spectrum` to understand your semantic space. It returns
+`nil` until the index has been built with at least two documents.
 
 ```ruby
+lsi = Classifier::LSI.new(incremental: true, auto_rebuild: false, max_rank: 50)
+lsi.add(tech: [
+  "Ruby is an elegant programming language for web development",
+  "Python is a popular programming language for data science",
+  "JavaScript runs in browsers and powers modern web applications",
+  "Java is a compiled language used for enterprise backend systems",
+  "Rust provides memory safety without a garbage collector runtime"
+])
 lsi.build_index
 
 spectrum = lsi.singular_value_spectrum
+# => [{dimension: 0, value: 1.05, percentage: 0.27, cumulative_percentage: 0.27}, ...]
+
 spectrum.each do |entry|
   puts "Dim #{entry[:dimension]}: #{(entry[:cumulative_percentage] * 100).round}% variance"
 end
+# Dim 0: 27% variance
+# Dim 1: 53% variance
+# Dim 2: 78% variance
+# Dim 3: 100% variance
 
 # Find how many dimensions capture 90% of variance
 dims_90 = spectrum.find_index { |e| e[:cumulative_percentage] >= 0.90 }
 puts "#{dims_90 + 1} dimensions capture 90% of variance"
+# => 4 dimensions capture 90% of variance
 ```
 
 This helps tune `max_rank`. If 20 dimensions capture 95% of the variance, setting `max_rank: 25` gives good results with minimal overhead.
