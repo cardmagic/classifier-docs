@@ -8,7 +8,8 @@ order: 1
 # Tokenizers
 
 A tokenizer turns text into the terms a classifier counts. The `tokenizer:`
-option is available in 2.8.0 and later. Every classifier uses the built-in
+option is available in 3.0.0 and later. Classifier 3.0.0 requires Ruby 3.3 or
+later. Every classifier uses the built-in
 pipeline unless you pass `tokenizer:`. That pipeline downcases, strips
 punctuation, drops stop words and short words, and stems. Pass your own
 tokenizer to classify on word n-grams, on domain terms, or on languages that
