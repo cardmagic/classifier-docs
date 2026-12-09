@@ -208,7 +208,15 @@ result, confidence = lsi.classify_with_confidence "Investment tips"
 # => ["Finance", 1.0]
 ```
 
-`classify_with_confidence` can return `[nil, nil]` when no neighbor clears the default cutoff, so a displayed score is not by itself a guarantee of a confident match.
+`classify_with_confidence` returns `[nil, nil]` when every vote is 0. That happens when the text has no terms the index knows, only skip words, or is an empty string. The cutoff only caps how many neighbors vote; it does not produce `[nil, nil]`. For the same text, `classify` still returns a category, picked by the order of the indexed items and the vote rule, so it says nothing about the text. To detect "no match", check `classify_with_confidence` for `nil`:
+
+```ruby
+lsi.classify "Zebra xylophone quokka"
+# => "Sports" or "Finance", depending on item order and vote rule
+
+lsi.classify_with_confidence "Zebra xylophone quokka"
+# => [nil, nil]
+```
 
 ## Auto-Rebuild vs Manual Control
 

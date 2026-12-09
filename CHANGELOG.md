@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- The LSI Basics guide no longer says `classify_with_confidence` returns
+  `[nil, nil]` when no neighbor clears the cutoff. It returns `[nil, nil]` when
+  every vote is 0, for example for text with no known terms, only skip words,
+  or an empty string. The guide now notes that `classify` still returns a
+  category for that text, so callers should check `classify_with_confidence`
+  for `nil` to detect "no match".
 - The persistence guide's Reloading example trains `a:` instead of
   `spam:`, so it no longer raises `NoMethodError` on classifier 2.7.2.
 - The CLI basics `keywords` example notes that `language:0.58
