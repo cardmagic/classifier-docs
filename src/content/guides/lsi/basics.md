@@ -69,7 +69,7 @@ lsi.add(
 
 # Pass an indexed item. The result excludes that item.
 related = lsi.find_related("Ruby is a dynamic programming language", 1)
-# => ["Python emphasizes code readability"]
+# => ["Django is a Python web framework"]
 
 # You can also pass new text that is not already in the index.
 related = lsi.find_related("web development with Ruby", 5)
@@ -96,8 +96,10 @@ lsi.add(
 )
 
 results = lsi.search("ruby programming", 2)
-# => ["Ruby is a dynamic programming language", "Python emphasizes code readability"]
+# => ["Ruby is a dynamic programming language", "Django is a Python web framework"]
 ```
+
+The results on this page come from classifier 3.0.0. LSI rankings can differ between releases: classifier 2.7.2 returns a different order for some of these snippets.
 
 ## Training Data Size Limits
 
@@ -317,7 +319,7 @@ recommendations = lsi.find_related("Ruby programming basics", 3)
 
 # Or search by keyword
 results = lsi.search("web framework", 2)
-# => ["Web development with Rails", "Django web framework guide"]
+# => ["Django web framework guide", "Web development with Rails"]
 ```
 
 ## Performance Notes

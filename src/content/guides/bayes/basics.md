@@ -114,8 +114,9 @@ percentages = normalized.transform_values { |v| (v / total * 100).round(1) }
 
 ## Configuration Options
 
-The constructor takes one option, `min_word_length`. The tokenizer drops any
-word shorter than that value, which defaults to 3.
+The constructor takes two options, `min_word_length` and `tokenizer:`. The
+default tokenizer drops any word shorter than `min_word_length`, which defaults
+to 3. For `tokenizer:`, see the [Tokenizers guide](/docs/guides/extensions/tokenizers).
 
 ```ruby
 # Keep two-letter words such as "go" and "db"
@@ -130,7 +131,7 @@ Classifier.configure do |config|
 end
 ```
 
-Stemming is always on, and it uses the Porter algorithm for English.
+The default tokenizer stems with the Porter algorithm for English. A custom tokenizer decides its own stemming.
 
 ## Streaming & Batch Training
 
