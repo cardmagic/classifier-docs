@@ -41,6 +41,7 @@ tools are also features of `classifier` alone.
 - [TF-IDF](https://rubyclassifier.com/docs/guides/tfidf/basics): term weights, n-grams, document frequency filters
 - [Command line](https://rubyclassifier.com/docs/guides/cli/basics): the `classifier` and `keywords` commands
 - [Persistence](https://rubyclassifier.com/docs/guides/persistence/basics): save, load, and custom storage backends
+- [Tokenizers](https://rubyclassifier.com/docs/guides/extensions/tokenizers): the `tokenizer:` option, word n-grams, and Japanese or Chinese text
 
 ## Pre-trained models
 

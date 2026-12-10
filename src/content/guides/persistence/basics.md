@@ -400,6 +400,9 @@ tfidf.fit(["text"])
 tfidf.save
 ```
 
+A custom tokenizer is saved with the model. For the save and load rules and
+the `TokenizerError` cases, see [Tokenizers](/docs/guides/extensions/tokenizers).
+
 ## Next Steps
 
 - [Bayes Basics](/docs/guides/bayes/basics) - Learn about Bayesian classification
@@ -408,3 +411,4 @@ tfidf.save
 - [Logistic Regression](/docs/guides/logisticregression/basics) - Learn about calibrated classification
 - [TF-IDF Basics](/docs/guides/tfidf/basics) - Transform text into weighted feature vectors
 - [Real-time Pipeline](/docs/tutorials/realtime-pipeline) - Build a production-ready classification pipeline
+- [Tokenizers](/docs/guides/extensions/tokenizers) - Save and load rules for a custom tokenizer

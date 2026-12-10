@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- New [Tokenizers](/docs/guides/extensions/tokenizers) guide for the
+  `tokenizer:` option (word n-grams, Japanese and Chinese text). The option
+  is available in classifier 3.0.0 and later. Classifier 3.0.0 requires
+  Ruby 3.3 or later.
+
 - The persistence guide's Reloading example trains `a:` instead of
   `spam:`, so it no longer raises `NoMethodError` on classifier 2.7.2.
 - The CLI basics `keywords` example notes that `language:0.58

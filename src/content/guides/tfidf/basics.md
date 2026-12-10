@@ -120,6 +120,10 @@ tfidf = Classifier::TFIDF.new(ngram_range: [2, 2])
 tfidf = Classifier::TFIDF.new(ngram_range: [1, 3])
 ```
 
+Other classifiers use `Classifier::Tokenizer::NGram` for word n-grams (see
+[Tokenizers](/docs/guides/extensions/tokenizers)). TF-IDF cannot combine
+`tokenizer:` with an `ngram_range` other than `[1, 1]`.
+
 ## Inspecting the Vectorizer
 
 ```ruby
