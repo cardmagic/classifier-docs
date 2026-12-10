@@ -232,6 +232,14 @@ lsi.find_related("Ruby article")     # Find similar documents
 | **Feature importance** | Logistic Regression |
 | **Classification + similarity** | KNN |
 
+## Tokenizers
+
+When the text is not space-delimited (Japanese, Chinese) or when word n-grams
+matter, pass a `tokenizer:` to the classifier. See
+[Tokenizers](/docs/guides/extensions/tokenizers). That guide reports measured
+default versus n-gram results on English datasets; it does not claim a
+Japanese or Chinese accuracy result.
+
 ## Next Steps
 
 - [Bayes Basics](/docs/guides/bayes/basics) - Get started with Naive Bayes
@@ -239,3 +247,4 @@ lsi.find_related("Ruby article")     # Find similar documents
 - [KNN Basics](/docs/guides/knn/basics) - Explore instance-based classification
 - [LSI Basics](/docs/guides/lsi/basics) - Dive into semantic analysis
 - [Ensemble Classifier Tutorial](/docs/tutorials/ensemble-classifier) - Combine multiple classifiers for even better results
+- [Tokenizers](/docs/guides/extensions/tokenizers) - Word n-grams and text that is not space-delimited

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- New [Tokenizers](/docs/guides/extensions/tokenizers) guide for the
+  `tokenizer:` option (word n-grams, Japanese and Chinese text). The option
+  is available in classifier 3.0.0 and later. Classifier 3.0.0 requires
+  Ruby 3.3 or later.
+
 - The LSI Basics guide no longer says `classify_with_confidence` returns
   `[nil, nil]` when no neighbor clears the cutoff. It returns `[nil, nil]` when
   every vote is 0, for example for text with no known terms, only skip words,
