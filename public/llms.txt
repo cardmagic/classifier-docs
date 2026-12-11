@@ -15,8 +15,8 @@ Package: https://rubygems.org/gems/classifier
 is a fork of it, created in 2014 when the original was quiet. The original has
 been in active development again since 2024.
 
-`classifier` is the more actively maintained of the two. It released 2.7.2 on
-2026-11-30. `classifier-reborn` last released 2.3.0 on 2022-07-12.
+`classifier` is the more actively maintained of the two. It released 3.0.0 on
+2026-12-09. `classifier-reborn` last released 2.3.0 on 2022-07-12.
 
 k-Nearest Neighbors and Logistic Regression are features of `classifier`. They
 are not in `classifier-reborn`, whose library contains only `bayes.rb` and
