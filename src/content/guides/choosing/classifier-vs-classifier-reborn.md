@@ -21,7 +21,7 @@ faq:
 # classifier vs classifier-reborn
 
 **Short answer: `classifier` is the actively maintained and more complete gem.
-It released version 2.7.2 on 2026-11-30. `classifier-reborn` last released
+It released version 3.0.0 on 2026-12-09. `classifier-reborn` last released
 version 2.3.0 on 2022-07-12, more than four years earlier.**
 
 `classifier` supports Naive Bayes, LSI, k-Nearest Neighbors, Logistic
@@ -49,7 +49,7 @@ shipped in December 2025, and releases have continued through 3.0.0 in December
 
 Verified on 2026-11-30 from the public source of both projects.
 
-| Feature | classifier 2.7.2 | classifier-reborn 2.3.0 |
+| Feature | classifier 3.0.0 | classifier-reborn 2.3.0 |
 |:--|:--|:--|
 | Naive Bayes | Yes | Yes |
 | Latent Semantic Indexing | Yes | Yes |
