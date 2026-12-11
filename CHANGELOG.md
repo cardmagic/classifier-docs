@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+- The Pre-trained models guide has a new section, "Load a registry model from
+  Ruby". It says the gem has no Ruby API that downloads a registry model, and
+  shows the `classifier pull` then `Classifier::Bayes.load_from_file` recipe,
+  with the class to use for each model type. Its examples were re-run on
+  classifier 3.0.0.
+- The LSI Basics guide shows the results classifier 3.0.0 returns for the
+  `find_related` example, the `search` example, and the Document Recommender
+  `search` example. It notes that LSI rankings can differ between releases.
+- The Getting Started tutorial requires Ruby 3.3 or higher (classifier 3.0.0
+  needs Ruby 3.3), and its `classifications` example shows the scores a real
+  run returns: `{"Spam" => -14.1, "Ham" => -14.9}`.
+- The homepage badge, `llms.txt`, the site's structured data, and the
+  classifier vs classifier-reborn guide name classifier 3.0.0 (published
+  2026-12-09) as the current release.
+- The Bayes Basics guide says the constructor takes `min_word_length` and
+  `tokenizer:`, links the Tokenizers guide, and limits the stemming sentence
+  to the default tokenizer.
 - New [Tokenizers](/docs/guides/extensions/tokenizers) guide for the
   `tokenizer:` option (word n-grams, Japanese and Chinese text). The option
   is available in classifier 3.0.0 and later. Classifier 3.0.0 requires

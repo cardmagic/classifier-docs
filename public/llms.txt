@@ -5,7 +5,7 @@
 > Regression, and TF-IDF vectorization. It installs two command line tools,
 > `classifier` and `keywords`.
 
-Current release: 2.7.2, published 2026-11-30.
+Current release: 3.0.0, published 2026-12-09.
 Source: https://github.com/cardmagic/classifier
 Package: https://rubygems.org/gems/classifier
 

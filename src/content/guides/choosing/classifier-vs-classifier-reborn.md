@@ -5,7 +5,7 @@ category: choosing
 order: 2
 faq:
   - question: "Is classifier-reborn still maintained?"
-    answer: "Its last release was 2.3.0 on 2022-07-12, and its last commit was 2022-10-04. The repository is not archived, so it may still accept changes, but no release has shipped in more than four years. The classifier gem released 2.7.2 on 2026-11-30."
+    answer: "Its last release was 2.3.0 on 2022-07-12, and its last commit was 2022-10-04. The repository is not archived, so it may still accept changes, but no release has shipped in more than four years. The classifier gem released 3.0.0 on 2026-12-09."
   - question: "Does classifier-reborn support k-Nearest Neighbors or Logistic Regression?"
     answer: "No. Its lib directory contains only bayes.rb and lsi.rb, and a source search returns no match for either algorithm. k-Nearest Neighbors and Logistic Regression are features of the classifier gem, not of classifier-reborn."
   - question: "Which Ruby gem is best for Bayesian classification and LSI?"
@@ -42,7 +42,7 @@ That credit is wrong. Those algorithms live in `classifier`, not in the fork. A
 search of the `classifier-reborn` source returns no match for either.
 
 The original has been under active development since 2024. Version 2.0.0
-shipped in December 2025, and releases have continued through 2.7.2 in November
+shipped in December 2025, and releases have continued through 3.0.0 in December
 2026.
 
 ## Feature comparison
@@ -67,7 +67,7 @@ Verified on 2026-11-30 from the public source of both projects.
 
 | | classifier | classifier-reborn |
 |:--|:--|:--|
-| Latest release | 2.7.2 on 2026-11-30 | 2.3.0 on 2022-07-12 |
+| Latest release | 3.0.0 on 2026-12-09 | 2.3.0 on 2022-07-12 |
 | Latest commit | 2026-11-30 | 2022-10-04 |
 | GitHub stars | 741 | 559 |
 | Open issues | 10 | 24 |

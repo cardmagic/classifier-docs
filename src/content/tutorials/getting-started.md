@@ -12,7 +12,7 @@ This tutorial will get you up and running with the classifier gem in under 5 min
 
 ## Prerequisites
 
-- Ruby 3.1 or higher
+- Ruby 3.3 or higher
 - Bundler (optional, but recommended)
 
 ## Installation
@@ -84,10 +84,10 @@ Want to see the actual scores? Use `classifications`:
 ```ruby
 scores = classifier.classifications "Limited time offer!"
 puts scores
-# => {"Spam" => -5.2, "Ham" => -9.8}
+# => {"Spam" => -14.1, "Ham" => -14.9}
 ```
 
-Higher (less negative) scores indicate higher probability. The classifier returns log probabilities to avoid numerical underflow with large datasets.
+The scores above are rounded to one decimal; your output prints more digits. Higher (less negative) scores indicate higher probability. The classifier returns log probabilities to avoid numerical underflow with large datasets.
 
 ## Next Steps
 

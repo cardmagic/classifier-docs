@@ -9,7 +9,7 @@ order: 2
 
 Models are not bundled with the gem. The `classifier` command downloads them from a registry, caches them, and classifies text locally. The default registry is [classifier-models](https://github.com/cardmagic/classifier-models). The live catalog, including each model's license, is [models.json](https://raw.githubusercontent.com/cardmagic/classifier-models/main/models.json).
 
-The examples on this page were run against published `classifier` 2.7.2. For the rest of the CLI, see [CLI Basics](/docs/guides/cli/basics).
+The examples on this page were run against published `classifier` 3.0.0. For the rest of the CLI, see [CLI Basics](/docs/guides/cli/basics).
 
 ## Classify with a registry model
 
@@ -31,7 +31,7 @@ A later run, when that file is already present, does not download again and prin
 spam
 ```
 
-Two other commands measured on the same 2.7.2 install:
+Two other commands measured on the same 3.0.0 install:
 
 ```bash
 classifier -r imdb-sentiment "This movie was absolutely amazing"
@@ -80,6 +80,37 @@ That command always fetches the model and prints the same `Downloading` / `Saved
 The default cache directory is `~/.classifier`. Set `CLASSIFIER_CACHE` to use a different directory. Cached default-registry models are stored as `$CLASSIFIER_CACHE/models/<name>.json`, or `$HOME/.classifier/models/<name>.json` when `CLASSIFIER_CACHE` is unset.
 
 The default registry is `cardmagic/classifier-models`. Set `CLASSIFIER_REGISTRY` to point the CLI at a different GitHub repo of the form `owner/name`. The `-r` option also accepts `@owner/repo:name` for a model in another public GitHub repo that has a `models.json` catalog.
+
+## Load a registry model from Ruby
+
+The gem has no Ruby API that downloads a model from the registry. Only the `classifier` command downloads: it uses `Net::HTTP` inside `Classifier::CLI`, and `require 'classifier'` does not load that class.
+
+A registry model file is an ordinary JSON export of a trained classifier. Download it once with `classifier pull`, then load it from the cache with the class that matches the `"type"` in the file.
+
+```bash
+classifier pull sms-spam-filter
+```
+
+```ruby
+require 'classifier'
+
+cache = ENV.fetch('CLASSIFIER_CACHE', File.expand_path('~/.classifier'))
+spam = Classifier::Bayes.load_from_file(File.join(cache, 'models', 'sms-spam-filter.json'))
+
+spam.classify("You won a free iPhone")
+# => "Spam"
+```
+
+The Ruby call returns `"Spam"`; the `classifier` command prints the same label in lower case (`spam`).
+
+| `"type"` in the file | Class to load it with | Example models |
+|:--|:--|:--|
+| `bayes` | `Classifier::Bayes` | `sms-spam-filter`, `imdb-sentiment` |
+| `logistic_regression` | `Classifier::LogisticRegression` | `sms-spam-filter-lr`, `imdb-sentiment-lr` |
+| `lsi` | `Classifier::LSI` | `imdb-sentiment-lsi` |
+| `knn` | `Classifier::KNN` | `imdb-sentiment-knn` |
+
+The type of each model is in the parentheses of the `classifier models` listing above. Loading a file with the wrong class raises an error: `Classifier::LSI.load_from_file` on `sms-spam-filter.json` raises `ArgumentError: Invalid classifier type: bayes`.
 
 ## Licenses
 
