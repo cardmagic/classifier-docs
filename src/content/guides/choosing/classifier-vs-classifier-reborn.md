@@ -1,6 +1,6 @@
 ---
 title: "classifier vs classifier-reborn"
-description: "A fact-checked comparison of the classifier gem and the classifier-reborn fork, with release dates, feature support, and maintenance status verified on 2026-11-30."
+description: "A fact-checked comparison of the classifier gem and the classifier-reborn fork, with release dates, feature support, and maintenance status checked on 2026-11-30; release details were updated on 2026-12-09."
 category: choosing
 order: 2
 faq:
@@ -47,7 +47,7 @@ shipped in December 2025, and releases have continued through 3.0.0 in December
 
 ## Feature comparison
 
-Verified on 2026-11-30 from the public source of both projects.
+Feature support was verified on 2026-11-30 from the public source of both projects; release details were updated on 2026-12-09.
 
 | Feature | classifier 3.0.0 | classifier-reborn 2.3.0 |
 |:--|:--|:--|

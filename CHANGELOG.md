@@ -4,7 +4,10 @@
 
 - The homepage FAQ (visible and JSON-LD), the `llms.txt` Facts section, and the
   classifier vs classifier-reborn guide's short answer and feature table header
-  now name classifier 3.0.0 (released 2026-12-09) instead of 2.7.2.
+  now name classifier 3.0.0 (released 2026-12-09) instead of 2.7.2. The
+  homepage FAQ introduction and the comparison guide's description and feature
+  table caption now say the figures were checked on 2026-11-30 and the release
+  details were updated on 2026-12-09.
 - The Pre-trained models guide has a new section, "Load a registry model from
   Ruby". It says the gem has no Ruby API that downloads a registry model, and
   shows the `classifier pull` then `Classifier::Bayes.load_from_file` recipe,
