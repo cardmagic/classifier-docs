@@ -78,3 +78,32 @@ This is an Astro static site with content collections for documentation:
 ## Deployment
 
 Cloudflare Workers Builds (wrangler.json), deploying automatically on push to `main`.
+
+## Engineering rules
+
+### Coding
+
+1. **Think before coding.** State assumptions, ambiguity, and simpler options
+   before writing code. Ask or note them instead of guessing silently.
+2. **Simplicity first.** Write the minimum code that solves the task. No
+   speculative features, unrequested configurability, or single-use
+   abstractions.
+3. **Surgical changes.** Every changed line traces directly to the task. No
+   drive-by refactors or unrelated cleanup.
+4. **Goal-driven execution.** Work in `[Step] -> verify: [check]` loops. For a
+   bug, write a test that reproduces it first, then make it pass.
+
+### Multi-agent harness
+
+5. **One writer per file area.** Respect the `BOUNDARY` of the task you were
+   given. Do not edit files outside it.
+6. **Work from a 5-field contract.** `TASK`, `OUTPUT`, `TOOLS`, `BOUNDARY`,
+   `DONE WHEN`. If a field is missing, ask before starting.
+7. **Evidence-gated done.** "Done" means real test, command, or UI output
+   attached to the pull request, never prose alone.
+8. **Failures become rules.** When an agent fails in a way a rule would have
+   prevented, add that rule to `AGENTS.md` through a pull request.
+   This repository has no Greptile review, so the "Greptile loop" above does
+   not apply. A reviewer with a clean context reviews the pull request from the
+   task contract, the diff, and the test output, never the writer's chat, and
+   checks must be green before it merges.
