@@ -285,6 +285,10 @@ Classifier::UnsavedChangesError
 
 # Raised when storage operations fail
 Classifier::StorageError
+
+# Raised when an untrained model is used (Bayes with no training documents,
+# LogisticRegression before fit, TFIDF before fit)
+Classifier::NotFittedError
 ```
 
 Handle errors appropriately:
@@ -411,4 +415,5 @@ the `TokenizerError` cases, see [Tokenizers](/docs/guides/extensions/tokenizers)
 - [Logistic Regression](/docs/guides/logisticregression/basics) - Learn about calibrated classification
 - [TF-IDF Basics](/docs/guides/tfidf/basics) - Transform text into weighted feature vectors
 - [Real-time Pipeline](/docs/tutorials/realtime-pipeline) - Build a production-ready classification pipeline
+- [Rails](/docs/guides/persistence/rails) - Store a trained classifier in your app's database
 - [Tokenizers](/docs/guides/extensions/tokenizers) - Save and load rules for a custom tokenizer

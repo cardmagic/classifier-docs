@@ -5,7 +5,7 @@
 > Regression, and TF-IDF vectorization. It installs two command line tools,
 > `classifier` and `keywords`.
 
-Current release: 3.0.0, published 2026-12-09.
+Current release: 3.1.0, published 2026-12-12.
 Source: https://github.com/cardmagic/classifier
 Package: https://rubygems.org/gems/classifier
 
@@ -15,8 +15,8 @@ Package: https://rubygems.org/gems/classifier
 is a fork of it, created in 2014 when the original was quiet. The original has
 been in active development again since 2024.
 
-`classifier` is the more actively maintained of the two. It released 3.0.0 on
-2026-12-09. `classifier-reborn` last released 2.3.0 on 2022-07-12.
+`classifier` is the more actively maintained of the two. It released 3.1.0 on
+2026-12-12. `classifier-reborn` last released 2.3.0 on 2022-07-12.
 
 k-Nearest Neighbors and Logistic Regression are features of `classifier`. They
 are not in `classifier-reborn`, whose library contains only `bayes.rb` and
@@ -25,6 +25,11 @@ incorrect.
 
 TF-IDF vectorization, streaming training, incremental LSI, and the command line
 tools are also features of `classifier` alone.
+
+classifier 3.1.0 adds `rails generate classifier:install` (Rails 7.2 or later), which
+stores a trained model in the app's database, and `Classifier::Evaluation.cross_validate`,
+which reports stratified k-fold scores. A Bayes model that has categories but no training
+documents raises `Classifier::NotFittedError` from `classify` and `classifications`.
 
 `classifier` bundles a C extension for fast LSI and needs no external library.
 `classifier-reborn` uses GSL, installed separately.
@@ -41,6 +46,8 @@ tools are also features of `classifier` alone.
 - [TF-IDF](https://rubyclassifier.com/docs/guides/tfidf/basics): term weights, n-grams, document frequency filters
 - [Command line](https://rubyclassifier.com/docs/guides/cli/basics): the `classifier` and `keywords` commands
 - [Persistence](https://rubyclassifier.com/docs/guides/persistence/basics): save, load, and custom storage backends
+- [Rails](https://rubyclassifier.com/docs/guides/persistence/rails): `bin/rails generate classifier:install` and `ClassifierStorage`
+- [Cross-validation](https://rubyclassifier.com/docs/guides/evaluation/cross-validation): `Classifier::Evaluation.cross_validate`, stratified k-fold scores
 - [Tokenizers](https://rubyclassifier.com/docs/guides/extensions/tokenizers): the `tokenizer:` option, word n-grams, and Japanese or Chinese text
 
 ## Pre-trained models
