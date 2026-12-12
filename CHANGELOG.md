@@ -2,6 +2,24 @@
 
 ## Unreleased
 
+- The site names classifier 3.1.0 (published 2026-12-12) as the current
+  release on the homepage, `llms.txt`, the structured data, and the classifier
+  vs classifier-reborn guide. The LSI Basics and Pre-trained models examples
+  were re-run on 3.1.0 and give the same results.
+- New [Rails](/docs/guides/persistence/rails) guide for
+  `bin/rails generate classifier:install`: the three files it creates, saving
+  and loading a model with `ClassifierStorage`, and the limits of one row per
+  model. The Persistence guide links to it.
+- New [Cross-validation](/docs/guides/evaluation/cross-validation) guide for
+  `Classifier::Evaluation.cross_validate` (stratified k-fold), with a new
+  Evaluation category in the guide lists.
+- The Bayes Basics guide has a new section, "Errors before training", for
+  `Classifier::NotFittedError`. The Persistence guide lists it with the other
+  errors.
+- The LSI Basics guide says that `add` stores categories as Strings and
+  `add_item` keeps the category object you pass, so `classify` returns
+  `"dog"` after `add(dog: ...)` and `:dog` after `add_item(text, :dog)`.
+- `llms.txt` links the Rails and Cross-validation guides.
 - The homepage FAQ (visible and JSON-LD), the `llms.txt` Facts section, and the
   classifier vs classifier-reborn guide's short answer and feature table header
   now name classifier 3.0.0 (released 2026-12-09) instead of 2.7.2. The

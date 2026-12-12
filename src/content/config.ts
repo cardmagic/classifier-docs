@@ -16,7 +16,7 @@ const guides = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    category: z.enum(['start', 'choosing', 'bayes', 'lsi', 'knn', 'tfidf', 'logisticregression', 'persistence', 'extensions', 'production', 'cli']),
+    category: z.enum(['start', 'choosing', 'bayes', 'lsi', 'knn', 'tfidf', 'logisticregression', 'persistence', 'evaluation', 'extensions', 'production', 'cli']),
     order: z.number(),
     faq: z.array(z.object({ question: z.string(), answer: z.string() })).optional(),
   }),

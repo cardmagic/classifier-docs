@@ -48,6 +48,33 @@ lsi.add(
 lsi.add_item "Ruby is great", :ruby
 ```
 
+### Category labels: `add` and `add_item`
+
+`add` turns every category into a String. `add_item` keeps the category object you pass, so a Symbol stays a Symbol. `classify`, `classify_with_confidence`, and `categories_for` return the labels in the form you stored:
+
+```ruby
+by_add = Classifier::LSI.new
+by_add.add(dog: ["dogs bark and fetch", "puppies chase balls"], cat: ["cats purr and nap", "kittens chase mice"])
+by_add.classify("dogs fetch balls")
+# => "dog"
+by_add.classify_with_confidence("dogs fetch balls")
+# => ["dog", 1.0]
+
+by_item = Classifier::LSI.new
+by_item.add_item("dogs bark and fetch", :dog)
+by_item.add_item("cats purr and nap", :cat)
+by_item.add_item("puppies chase balls", :dog)
+by_item.add_item("kittens chase mice", :cat)
+by_item.classify("dogs fetch balls")
+# => :dog
+by_item.classify_with_confidence("dogs fetch balls")
+# => [:dog, 1.0]
+by_item.categories_for("puppies chase balls")
+# => [:dog]
+```
+
+When you compare a result with a label, use the same type you stored. Use `add_item(text, "dog")` to get Strings, or `add(dog: text)` and compare with `"dog"`.
+
 ## Finding Related Documents
 
 Pass an indexed document (or new query text) to `find_related`. It returns other indexed documents — the strings you added — and excludes the document you passed when that document is already in the index. A category name is not an ID.
@@ -99,7 +126,7 @@ results = lsi.search("ruby programming", 2)
 # => ["Ruby is a dynamic programming language", "Django is a Python web framework"]
 ```
 
-The results on this page come from classifier 3.0.0. LSI rankings can differ between releases: classifier 2.7.2 returns a different order for some of these snippets.
+The results on this page come from classifier 3.1.0. LSI rankings can differ between releases: classifier 2.7.2 returns a different order for some of these snippets.
 
 ## Training Data Size Limits
 

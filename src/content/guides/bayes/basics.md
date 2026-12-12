@@ -79,6 +79,27 @@ scores = classifier.classifications 'Senate passes legislation'
 # => {"Tech" => -11.4, "Sports" => -11.7, "Politics" => -9.9}
 ```
 
+### Errors before training
+
+A classifier that has categories but no training documents has nothing to score with. In classifier 3.1.0, `classify` and `classifications` raise `Classifier::NotFittedError`, a subclass of `Classifier::Error`:
+
+```ruby
+classifier = Classifier::Bayes.new("Spam", "Ham")
+
+begin
+  classifier.classify "cheap pills"
+rescue Classifier::NotFittedError => e
+  e.message
+  # => "Bayes classifier has no training data. Train at least one document."
+end
+
+classifier.train(spam: "Buy cheap pills now", ham: "Lunch meeting at noon")
+classifier.classify "cheap pills"
+# => "Spam"
+```
+
+`Classifier::LogisticRegression` raises the same error from `classify` until you call `fit` ("Model not fitted. Call fit() after training."), and `Classifier::TFIDF#transform` raises it until you call `fit`.
+
 ### Understanding Scores
 
 The classifier returns **log probabilities**:
@@ -197,4 +218,6 @@ sentiment.classify "Complete garbage, don't buy"
 
 - [Streaming Training](/docs/tutorials/streaming-training) - Train on large datasets with progress tracking
 - [Persistence](/docs/guides/persistence/basics) - Save and load trained classifiers
+- [Rails](/docs/guides/persistence/rails) - Store a trained classifier in your app's database
+- [Cross-validation](/docs/guides/evaluation/cross-validation) - Measure accuracy and F1 across stratified folds
 - [Real-time Pipeline](/docs/tutorials/realtime-pipeline) - Build a production-ready classification pipeline
