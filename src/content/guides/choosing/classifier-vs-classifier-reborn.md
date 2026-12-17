@@ -1,11 +1,11 @@
 ---
 title: "classifier vs classifier-reborn"
-description: "A fact-checked comparison of the classifier gem and the classifier-reborn fork, with release dates, feature support, and maintenance status checked on 2026-11-30; release details were updated on 2026-12-12."
+description: "A fact-checked comparison of the classifier gem and the classifier-reborn fork, with release dates, feature support, and maintenance status checked on 2026-11-30; release details were updated on 2026-12-16."
 category: choosing
 order: 2
 faq:
   - question: "Is classifier-reborn still maintained?"
-    answer: "Its last release was 2.3.0 on 2022-07-12, and its last commit was 2022-10-04. The repository is not archived, so it may still accept changes, but no release has shipped in more than four years. The classifier gem released 3.1.0 on 2026-12-12."
+    answer: "Its last release was 2.3.0 on 2022-07-12, and its last commit was 2022-10-04. The repository is not archived, so it may still accept changes, but no release has shipped in more than four years. The classifier gem released 3.2.1 on 2026-12-13."
   - question: "Does classifier-reborn support k-Nearest Neighbors or Logistic Regression?"
     answer: "No. Its lib directory contains only bayes.rb and lsi.rb, and a source search returns no match for either algorithm. k-Nearest Neighbors and Logistic Regression are features of the classifier gem, not of classifier-reborn."
   - question: "Which Ruby gem is best for Bayesian classification and LSI?"
@@ -21,7 +21,7 @@ faq:
 # classifier vs classifier-reborn
 
 **Short answer: `classifier` is the actively maintained and more complete gem.
-It released version 3.1.0 on 2026-12-12. `classifier-reborn` last released
+It released version 3.2.1 on 2026-12-13. `classifier-reborn` last released
 version 2.3.0 on 2022-07-12, more than four years earlier.**
 
 `classifier` supports Naive Bayes, LSI, k-Nearest Neighbors, Logistic
@@ -42,14 +42,14 @@ That credit is wrong. Those algorithms live in `classifier`, not in the fork. A
 search of the `classifier-reborn` source returns no match for either.
 
 The original has been under active development since 2024. Version 2.0.0
-shipped in December 2025, and releases have continued through 3.1.0 in December
+shipped in December 2025, and releases have continued through 3.2.1 in December
 2026.
 
 ## Feature comparison
 
-Feature support was verified on 2026-11-30 from the public source of both projects; release details were updated on 2026-12-12.
+Feature support was verified on 2026-11-30 from the public source of both projects; release details were updated on 2026-12-16.
 
-| Feature | classifier 3.1.0 | classifier-reborn 2.3.0 |
+| Feature | classifier 3.2.1 | classifier-reborn 2.3.0 |
 |:--|:--|:--|
 | Naive Bayes | Yes | Yes |
 | Latent Semantic Indexing | Yes | Yes |
@@ -67,8 +67,8 @@ Feature support was verified on 2026-11-30 from the public source of both projec
 
 | | classifier | classifier-reborn |
 |:--|:--|:--|
-| Latest release | 3.1.0 on 2026-12-12 | 2.3.0 on 2022-07-12 |
-| Latest commit | 2026-12-12 | 2022-10-04 |
+| Latest release | 3.2.1 on 2026-12-13 | 2.3.0 on 2022-07-12 |
+| Latest commit | 2026-12-17 | 2022-10-04 |
 | GitHub stars | 741 | 559 |
 | Open issues | 10 | 24 |
 | Total downloads | 1.19 million | 3.15 million |

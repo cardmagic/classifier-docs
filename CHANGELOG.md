@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- The site names classifier 3.2.1 (published 2026-12-13) as the current
+  release on the homepage, `llms.txt`, the structured data, and the classifier
+  vs classifier-reborn guide. `llms.txt` says that since 3.2.0 classifier does
+  not depend on the `fast-stemmer` gem and that Porter2 is optional through
+  the tokenizer option `stemmer: :porter2`.
+- The Tokenizers guide has a new section, "Porter2 stemming", for
+  `Classifier::Tokenizer::Default.new(stemmer: :porter2)` (3.2.0 and later).
+  Porter stays the default, and a model trained with one stemmer is retrained
+  to switch to the other.
+
 - The site names classifier 3.1.0 (published 2026-12-12) as the current
   release on the homepage, `llms.txt`, the structured data, and the classifier
   vs classifier-reborn guide. The LSI Basics and Pre-trained models examples
